@@ -1,7 +1,7 @@
 {
   "name": "xai-video",
-  "version": "0.1.0",
-  "description": "Generate videos with xAI Grok Imagine and save them as MP4 files.",
+  "version": "1.0.0",
+  "description": "Generate Grok Imagine MP4 videos from text, reference images and pinned frames.",
   "author": {
     "name": "linyqh"
   },
@@ -11,20 +11,23 @@
     "grok",
     "video",
     "text-to-video",
-    "image-to-video"
+    "image-to-video",
+    "reference-to-video",
+    "keyframes"
   ],
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "xAI Video",
-    "shortDescription": "Text/image-to-video with Grok Imagine",
-    "longDescription": "Adds an xai_generate_video tool that submits one billed Grok Imagine job, polls it, and saves the MP4 locally. Jobs that xAI accepted are never resubmitted automatically.",
+    "shortDescription": "Grok video with references and frame control",
+    "longDescription": "Generate MP4 videos from text or a still, combine up to 14 visual references, and pin the first, last and up to four intermediate frames. The xai_generate_video tool never resubmits an accepted paid job automatically.",
     "developerName": "linyqh",
     "category": "Productivity",
     "capabilities": [
       "Write"
     ],
     "defaultPrompt": [
-      "Generate a 5-second 720p video of an orange cat stretching on a windowsill, slow push-in"
+      "Generate a 5-second 720p video of an orange cat stretching on a windowsill, slow push-in",
+      "Animate my opening and closing images with a reference for the character and a keyframe halfway through."
     ]
   }
 }

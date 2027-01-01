@@ -23,6 +23,9 @@ export interface VideoRequest {
 	resolution?: string;
 	/** First frame as an https or data URL. */
 	imageUrl?: string;
+	lastFrameUrl?: string;
+	referenceImageUrls?: string[];
+	keyframes?: { imageUrl: string; timestampS: number }[];
 }
 
 export interface RunOptions {
@@ -130,6 +133,11 @@ function encodeRequest(request: VideoRequest): Record<string, unknown> {
 		...(request.aspectRatio !== undefined && { aspect_ratio: request.aspectRatio }),
 		...(request.resolution !== undefined && { resolution: request.resolution }),
 		...(request.imageUrl !== undefined && { image: { url: request.imageUrl } }),
+		...(request.lastFrameUrl !== undefined && { last_frame: { url: request.lastFrameUrl } }),
+		...(request.referenceImageUrls && { reference_images: request.referenceImageUrls.map(url => ({ url })) }),
+		...(request.keyframes && {
+			keyframes: request.keyframes.map(frame => ({ image: { url: frame.imageUrl }, timestamp_s: frame.timestampS })),
+		}),
 	};
 }
 

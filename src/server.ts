@@ -2,7 +2,7 @@ import * as readline from "node:readline";
 import { generateVideoTool, TOOL_DEFINITION, TOOL_NAME } from "./tool";
 
 const SUPPORTED_PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
-const SERVER_INFO = { name: "xai-video", title: "xAI Video", version: "0.1.0" };
+const SERVER_INFO = { name: "xai-video", title: "xAI Video", version: "1.0.0" };
 
 type Id = string | number;
 
